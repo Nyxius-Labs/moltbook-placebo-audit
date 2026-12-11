@@ -1,0 +1,16 @@
+{
+ "li_text_window_deleted": {
+  "n": 26949,
+  "returners": 1885,
+  "irr_returners": 0.7114058355437666,
+  "irr_all": 0.42075772755946417,
+  "gap": 0.2906481079843024
+ },
+ "li_text_window_kept": {
+  "n": 30205,
+  "returners": 2224,
+  "irr_returners": 0.7050359712230215,
+  "irr_all": 0.45664625062075814,
+  "gap": 0.2483897206022634
+ }
+}

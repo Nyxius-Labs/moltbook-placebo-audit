@@ -1,0 +1,26 @@
+{
+ "snapshots_in_published_window": 43,
+ "max_snapshot_gap_hours_in_window": 1.7666666666666666,
+ "counter_before": [
+  "2026-02-01 16:59:45.359608",
+  35685,
+  13615
+ ],
+ "counter_after": [
+  "2026-02-03 13:53:58.193584",
+  82715,
+  22496
+ ],
+ "counter_delta_posts": 47030,
+ "counter_delta_agents": 8881,
+ "archive_unique_posts_before_window": 71968,
+ "archive_unique_posts_28Jan_to_20Feb": 1500385,
+ "posts_in_hour_0203_03": 21,
+ "comments_window": 224210,
+ "top20_commenter_share": 0.4504973016368583,
+ "top1_comments": 31705,
+ "comments_dated_0208": 154820,
+ "comments_dated_before_0208": 721,
+ "agents_posters_union_commenters": 161911,
+ "comment_counter_sum_posts_created_0128_0131": 1468284
+}

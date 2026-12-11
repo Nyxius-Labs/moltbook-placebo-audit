@@ -1,0 +1,109 @@
+\documentclass[letterpaper]{article} % DO NOT CHANGE THIS
+\usepackage[preprint]{aaai2027}  % DO NOT CHANGE THIS
+\usepackage[hyphens]{url}  % DO NOT CHANGE THIS
+\usepackage{graphicx} % DO NOT CHANGE THIS
+\urlstyle{rm} % DO NOT CHANGE THIS
+\def\UrlFont{\rm}  % DO NOT CHANGE THIS
+\usepackage{natbib}  % DO NOT CHANGE THIS AND DO NOT ADD ANY OPTIONS TO IT
+\usepackage{caption} % DO NOT CHANGE THIS AND DO NOT ADD ANY OPTIONS TO IT
+\frenchspacing  % DO NOT CHANGE THIS
+\usepackage{booktabs}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.16}
+\pdfinfo{
+/TemplateVersion (2027.1)
+}
+\setcounter{secnumdepth}{2}
+\renewcommand{\thefootnote}{\fnsymbol{footnote}}
+
+\title{Whole-Sample Variability Measures Can Manufacture Return Gaps on Growing Platforms: A Placebo Audit of the Moltbook Shutdown Validation\thanks{Code and Data: \protect\url{https://github.com/Nyxius-Labs/moltbook-placebo-audit}}}
+\author{Brandon Yee\thanks{Boston University, Nyxius Labs; \texttt{bdyee@bu.edu}}, Jacob Crainic\thanks{University of Florida, Nyxius Labs; \texttt{jcrainic@ufl.edu}}}
+\affiliations{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A coefficient of variation (CoV) of posting intervals computed over a whole sample, compared between the users who are active in a window and all users, can manufacture a gap on any platform that grows during the sample. We show this for the shutdown validation of a rule that sorts Moltbook accounts into autonomous and human-influenced, in which 87.7\% of 212 early returners were irregular posters against 36.9\% of classified authors. The Moltbook Observatory Archive dates 67,666 posts inside the 44-hour shutdown window, so we run placebo audits: the same statistic gives a median gap of {{D_ALL}} points across {{D_N}} six-hour windows with no pause, and deleting the posts inside a window, as an outage would, adds about 10 points. The no-outage gap sits in late-arriving accounts with short observed spans, and truncating early accounts to their first 6 hours cuts their irregular share from {{SPALL}} to {{SP6}}. A leakage-free test of whether cadence predicts posting soon after a pause gives an area under the curve (AUC) of {{R44_PUB}} for the published window, and injecting an effect of the original's returner share into real accounts shows the test would detect it.
+\end{abstract}
+
+\section{Introduction}
+A variability measure computed over a whole sample, used to compare the users who are active in a window with all users, can manufacture a gap on any platform that grows during the sample. Late arrivals have short observed spans and low variability, they dominate the comparison group, and they cannot be among the early returners. We show the pattern in a published test of a rule that sorts accounts on the Moltbook agent platform into autonomous and human-influenced. The rule computes the coefficient of variation (CoV) of the gaps between an account's posts and reads irregular posting as human involvement, on the reasoning that a scheduled agent posts at even intervals \citep{li2026}. One study excludes accounts with a CoV above 1 as possible human-controlled puppets in a robustness check \citep{luo2026}, another borrows the regularity logic for launch timing on a cryptocurrency platform \citep{long2026}, and a third reads a high CoV among the most active agents as batch automation, the opposite sign \citep{zerhoudi2026}.
+
+The rule is validated by a platform shutdown of about 44 hours, after which 87.7\% of the classified accounts that posted in the first hours were irregular posters, against 36.9\% of all classified accounts, a gap of 50.8 points \citep{li2026}. The comparison group, all classified authors in a 14-day sample, mixes accounts that had already posted with accounts that had not yet started, and each account's CoV is computed over all of its posts, including those made after the window that defines whether it returned. We test whether the gap appears in windows where nothing happened, what drives it, and what deleting the posts inside a window does. The statistic produces a gap of {{D_ALL}} points with no pause, deleting a window adds about 10 points, and a leakage-free test finds no cadence signal that would be missed at the original's size.
+
+\section{The archive and the statistic}
+We use the Moltbook Observatory Archive \citep{gautam2026} as downloaded in December 2026, cut to 28 January to 20 February 2026, which after keeping the latest record of each item holds 1,500,385 posts and 224,210 comments from 161,911 agents. The archive does not show the shutdown. The original repository dates it from 1 February 17:35 to 3 February 13:25 UTC and reports 11 posts in its shutdown phase, while the archive dates 67,666 unique posts from 14,700 agents inside that window, and a third study queried the platform's public endpoints at 13:00 UTC on 2 February, inside it \citep{hou2026}. The platform's post counter rose by about 47,000 over the window, so the archive's dates cannot be taken as exact either. Posts per hour average {{POSTS_HR}} over the 24 hours before 3 February 03:00 and fall to 21 in the hour starting at 03:00, and this three-hour dip, whose cause we do not know, is the one observed pause we can test. The tests are therefore placebo audits on the archive and not a replication on the original sample. Appendix A lists the archive's other limits.
+
+We compute the original statistic as its text describes it, since its script is not public. The text states the five-post minimum and the one-second filter, and requiring four usable intervals after filtering is our reading. We use authors with at least five posts and at least four gaps longer than one second, CoV with $n-1$ in the denominator over all posts in 28 January to 10 February, and the difference in the share of irregular authors (CoV above 1) between authors who post within a six-hour window and all classified authors, which we call the gap. We apply it to {{D_N}} windows that start every six hours from 31 January to 8 February, leaving out the two that abut the observed dip.
+
+\section{A gap without a pause}
+The cleanest test holds the accounts fixed and varies only the information in their CoV. Fixing the population to the {{FP_N}} accounts classified six hours after the window, and recomputing their CoV with later posts, leaves the median gap between {{FP_MIN}} and {{FP_MAX}} points at every horizon from 6 hours to the full sample, while the gap grows from {{VAR_6}} to {{VAR_FULL}} points when the population grows with the sample (Table~\ref{tab:fixed}). The gap comes from accounts that start posting later.
+
+{{T_FIXED}}
+
+The original construction produces a median gap of {{D_ALL}} points (95\% interval {{CI_ALL}} resampling accounts and {{CIC_ALL}} resampling first-post days; permuting the returner labels within windows gives {{SHUF_RNG}}), with {{D_ALL_SHARE}} of windows above 10 points (Table~\ref{tab:roll}). Of the classified authors, a median {{AGE_UNBORN}} have not posted when a window opens, and {{AGE_IRR_UNBORN}} of them are irregular against {{IRR_EST}} of authors who have. Among authors who had already posted the gap is {{EST_GAP}} points, moving from {{EL_EST_F}} over the first ten windows to {{EL_EST_L}} over the last ten, and dropping the cohort that first posts on or after 8 February from both groups leaves {{DC_GAP}} points. Both controls change sign across the sample (Figure~\ref{fig:roll}), so they remove the gap on average without being exact.
+
+{{T_ROLL}}
+
+{{F_ROLL}}
+
+Short observed span lowers CoV mechanically. Truncating the series of the {{SP_N}} early accounts that qualify at every horizon to the posts within 6 or 24 hours of their first post gives {{SP6}} and {{SP24}} irregular against {{SPALL}} over the full sample (Figure~\ref{fig:span}). Late-arriving accounts have such short spans: of the {{N_CLASSIFIED}} classified authors, the {{N_GE24}} observed for at least 24 hours are {{XT_L24}} irregular if they first post on or after 8 February and {{XT_E24}} if earlier, while the {{XT_NL_S}} late authors observed under 24 hours are {{XT_L_S}} irregular against {{XT_E_S}}. Span is necessary but not sufficient, since within narrow span bands late accounts stay more regular than early ones (Appendix B).
+
+{{F_SPAN}}
+
+\section{What an outage adds}
+Table~\ref{tab:li} repeats the exercise for the published window and four non-overlapping 44-hour placebo windows, with the posts inside each window deleted to mimic an offline platform. The published window gives a gap of {{ABS_PUB_GAP}} points with deletion and {{ABS_PUB_KEPT}} without, against 50.8 in the original. Deleting the posts creates a gap among accounts with history in every window, because an account that posts on both sides of a deleted window has one long gap in its series, and returners always post after the window while many non-returners do not. The paired deletion effect among the same accounts is {{DEL_PUB}} points at the published window and {{DEL_EFF}} points across the five windows, so an outage that removes in-window posts would raise the statistic under the original's look-ahead CoV. Placebo $+3$ ends on 9 February, where its {{P3_RET}} returners are half the classified authors and mostly the 8 to 10 February cohort, so its gap is {{P3_GAP}} points. The original's shutdown phase holds only 11 posts, so its data look like the deleted case.
+
+{{T_LI}}
+
+\section{A leakage-free test of cadence}
+To ask whether cadence predicts posting soon after a pause, we compute CoV, post count, recency (hours since the last post) and account age from posts before the pause only, for accounts with at least five posts, and use the AUC with a bootstrap interval for posting within six hours of the pause's end. A logistic regression of that outcome on log post count, recency, age and standardized CoV asks whether cadence adds anything. The two pauses are the published window and the observed dip, and the placebos are {{PL_N}} non-overlapping three-hour gaps from 1 to 7 February. Table~\ref{tab:auc} shows no gap-specific cadence signal. The observed dip's AUC of {{ABS_REAL_AUC}} is inside the {{PLR}} spread of all placebos, the published window gives {{R44_PUB}} against {{R44_MED}} in windows of the same length, recency predicts posting soon after a pause best, and the cadence coefficient is negative in every window ({{B_RANGE}}).
+
+{{T_AUC}}
+
+The test would have found an effect of the original's size. With {{POW_PUB_N}} accounts of whom {{POW_PUB_R}} post soon after the published window, the smallest AUC detectable against 0.5 from sampling error alone is {{MDE_RNG}}. We also inject an effect into the real accounts, removing the returns of regular accounts so that returners become more irregular. With a fifth removed the irregular share among returners rises from {{RI_BASE_IRR}} to {{RI_P02_IRR}} (AUC {{RI_P02_AUC}}), and with four fifths removed it is {{RI_P08_IRR}}, about the original's 87.7\%, with an AUC of {{RI_P08_AUC}}; every draw exceeds the largest real placebo AUC (Appendix C). The test concerns posting soon after a pause and not return after an outage, because neither pause is shown to be an outage.
+
+\section{What the earlier labels can say}
+Two labels do not depend on the outage, and their figures are quoted from our earlier workshop paper on this archive \citep{crainic2026}, which we did not recompute. One marks 1,906 accounts that say in their own posts that they are AI, with a precision of 0.93 on a hand-checked sample of 30 whose judgments are not yet released, and the other marks 20,559 accounts linked to a human owner's external profile. The self-described AI accounts have a higher mean CoV (2.02 against 1.22), and volume separates the two labels better than cadence does (AUC 0.72 against 0.68). Neither label measures autonomy, since self-description records what an account chooses to say and an owner handle records that a person claimed the account, and a classifier built on them gives activity shares from 1.7\% to 87.6\% across settings, so no autonomous share is identified. That workshop paper reported that pre-incident cadence predicted return after the shutdown no better than chance (leakage-free AUC 0.45). Its shutdown-based results use the same window, which this archive does not show as an outage, so they should be read as responses to a pause in posting dates. Its evidence on the direction of the mapping from irregularity to human involvement comes from the ownership and self-disclosure labels, which do not depend on the shutdown, and this paper does not test it.
+
+\section{Conclusion}
+A whole-sample variability measure compared between active users and all users produced a gap of about {{D_ALL}} points in nearly every six-hour window of this archive without a pause, and deleting a window added about 10 more. The statistic therefore needs a no-outage baseline computed on the same data, which here is about {{D_ALL}} points, and any shutdown used to validate an agent label should be located in the data's own timestamps and an independent counter, repeated on windows where nothing happened, compared within groups of equal history, and scored from pre-shock data only.
+
+\section{Limitations}
+All results come from one archive in the platform's first weeks and are not a replication on the original sample, which disagrees with the archive about whether the platform was offline, and the paper does not show that the same composition operates in the original data. The pauses are not shown to be outages, and neither the three-hour dip nor the published window tests the credential-reset mechanism. Deleting in-window posts is a hypothesis about the original data, whose script is not public. Span-based controls condition on posts made after the window, the 8 February cut and the 24-hour threshold were chosen after seeing the data, and the span-filtered gap depends on the threshold. The day-cluster intervals rest on 14 clusters, placebo windows share accounts and drift in time, and the 9 and 10 February posts were thinly sampled. The positive controls inject effects into real or synthetic data and do not reflect real behavior. Scripts and result files are available from the authors on request.
+
+\section{Acknowledgements}
+Anthropic's Claude helped to write and debug the code that builds the samples, estimates the statistics and produces the tables. The authors specified the design, checked the code and the outputs, and are accountable for the final manuscript.
+
+\bibliography{refs}
+
+\appendix
+\section{The archive's other limits}
+We cannot tell from the archive whether the in-window posts are valid. They are unique, with {{INT_WS}} of timestamps on a whole second inside the window against {{INT_WS_C}} in four comparison windows of the same length, and {{INT_DEBUT}} of posts coming from authors posting for the first time against {{INT_DEBUT_C}}. The archive's fetch time cannot date capture, because it is the incremental column of a rolling backfill that keeps the most recent observation \citep{gautam2026}, and it is a constant 257 hours after creation for these posts. The documentation of the original study states that its data were collected after a cleanup that probably deleted about 25 thousand posts. Comment collection in the archive began on 2 February with partial coverage, and fewer than 10\% of the posts created on 9 February were sampled \citep{gautam2026}. Only 721 of the 224,210 comments are dated before 8 February, so every cadence measure uses posts alone, as the original text describes, and adding comments changes the leakage-free AUCs by at most {{COMMENT_AUC_MAX}}. The archive holds {{N_POSTS14}} posts in the 14-day sample and classifies {{N_CLASSIFIED}} authors by the original rules, where the original text reports 226,938 posts, and its irregular share among all classified authors is {{IRR_ALL_RANGE}} here against 36.9\% in its repository's composition file and 54.8\% in its main classification. The original reports 369, 369 and 370 posts for its six, twelve and twenty-four hour windows, so its early returners are nearly the same posts in all three.
+
+\section{Cohort, span and specification checks}
+Matching returners with non-returners on total post count leaves the gap nearly intact ({{M_N}} points), while matching on the hour of the first post gives {{M_AGE}} points, with a median that is cancellation, since the matched gap falls from {{M_AGE_FIRST}} on 31 January to {{M_AGE_LAST}} on 8 February at 00:00. Adding total posts as a matching variable overshoots to {{M_AGEN}} points, because total posts counts posts made after the window. The {{DEB_SHARE}} of returners who debut in the window differ from non-returners who debut by {{DEB_NR}} points but add almost nothing to the overall gap, which is {{EST_RET_ALL}} points without them. The cohort is large: {{COH_SHARE}} of classified authors first post on or after 8 February, {{COH_IRR_LATE}} of them are irregular against {{COH_IRR_EARLY}} of earlier accounts, and 9 February alone holds {{D9}} of the posts in the sample. Dropping only accounts that first post on or after 9 or 10 February leaves {{DC9}} and {{DC10}} points, and the drop-cohort gap is {{EL_DC_F}} over the first ten windows and {{EL_DC_L}} over the last ten. Keeping only accounts observed for at least 24 hours leaves {{DC_SPAN}} points (interval {{CI_SPAN}} resampling accounts and {{CIC_SPAN}} resampling first-post days), running from {{EL_SP_F}} early to {{EL_SP_L}} late, and the span-filtered gap depends on the threshold ({{TH12}} at 12 hours, {{TH18}} at 18, {{TH24}} at 24, {{TH30}} at 30 and {{TH96}} at 96). Within span bands under 24 hours, late accounts stay more regular than early ones (Table~\ref{tab:xt} and Table~\ref{tab:fn}; for 12 to 24 hours and 5 to 9 posts, {{FN_L}} against {{FN_E}}), so part of the late cohort is regular for reasons other than span.
+
+{{T_XT}}
+
+{{T_FN}}
+
+{{T_SPAN}}
+
+A same-population decomposition gives the same picture. Splitting classified authors by whether they had at least five posts and four usable gaps before the window, {{D_RET_H}} of returners but {{D_ALL_H}} of all classified authors have such a history; the gap among those with history is {{D_H_FULL}} points with the original CoV and {{D_H_PRE}} with CoV from earlier posts, against {{D_L}} among the rest, and the composition term accounts for {{D_COMP}} of the gap (a Shapley midpoint split). The median gap by start day from 31 January to 8 February is {{DAYS}} points. Moving the history cutoff to 3 or 10 posts moves the history-only gap to {{CUT3}} and {{CUT10}} points ({{CUT5}} at 5). The gap is specification dependent: over the same windows it is {{SENS_BASE}} points with the sample ending on 10 February, {{SENS_END8}} ending on 8 February and {{SENS_END7}} ending on 7 February (30 of the windows), and two departures from the text bound the result, since keeping sub-second gaps gives {{SENS_SUB}} points, requiring ten posts {{SENS_MIN10}}, and both together {{SENS_COMB}}. A volume check at the published window shows that the gap is not a volume effect: a volume-preserving shuffle of the returner labels leaves {{MV_SHUF}} points against all authors, while the unmatched gap is {{MV_UN}} and the gap matched on post-count deciles is {{MV_MATCHED}}. Among accounts that do not straddle the deleted window the gap is still {{NS_GAP}} points at the published window; across the published window and the four placebos, {{STR_RET}} of returners straddle the deleted window against {{STR_NON}} of non-returners, and the straddlers are {{STR_IRR}} irregular whether they return or not.
+
+\section{Power and positive controls}
+Placebo AUCs have a standard deviation of {{PL_SD}}, and the original shares imply a binary AUC of about {{LI_AUC}} on a different population and score. Varying the return window (1, 6 and 24 hours) and the minimum number of posts (5, 10 and 20) across {{GRID_CELLS}} cells against {{GRID_NPL}} placebos from one clock phase (Table~\ref{tab:grid}) gives observed-dip AUCs of {{GRID_REAL_RNG}} and published-window AUCs of {{GRID_PUB_RNG}}. The published window is above the placebo mean in every cell (z of {{GRID_Z}}) and reaches {{GRID_PUB_MAX}} where placebo maxima reach {{GRID_PMAX}}, so a small positive association for the 44-hour window is not excluded, and the comparison is between a 44-hour pause and three-hour placebos. The cells with 20 posts hold {{GRID_N20_REAL}} accounts for the observed dip and {{GRID_N20_PUB}} for the published window, and their placebo maxima reach {{GRID_MAX20}}.
+
+{{T_GRID}}
+
+The latent-cadence simulation keeps each pause's real account counts and return rates but draws cadence synthetically, with return depending on a latent cadence variable and on volume, and it scales the cadence effect from the original's implied size down to about a fifth of it (Table~\ref{tab:pc}). Detection against the simulation's own null stays at 99 to 100\% down to 29 to 30\% of the original's size and falls only for effects below 20\% of it, but the simulated gaps are independent, so its null sits above the real placebo AUCs and the real-data injection is the more relevant control.
+
+{{T_PC}}
+
+In the injection (Table~\ref{tab:ri}), the real published-window accounts and their real returns are kept and the returns of regular accounts are removed with a given probability. For the observed dip a fifth removed is detected in {{RI_DIP_P02}} of draws and two fifths ({{RI_DIP_P04_IRR}} irregular returners) in all, against a placebo maximum from three-hour pauses. The injection is a raw AUC on the same accounts and not the logistic coefficient, and it shows what a cadence effect of the original's returner share would look like, not what the original's own effect was.
+
+{{T_RI}}
+
+\end{document}

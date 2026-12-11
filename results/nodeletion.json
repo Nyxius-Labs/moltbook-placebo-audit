@@ -1,0 +1,27 @@
+{
+ "pub": {
+  "hist_n": 3264,
+  "nodelete": 0.038,
+  "delete": 0.24
+ },
+ "p-1": {
+  "hist_n": 281,
+  "nodelete": 0.094,
+  "delete": 0.309
+ },
+ "p+1": {
+  "hist_n": 6074,
+  "nodelete": -0.016,
+  "delete": 0.22
+ },
+ "p+2": {
+  "hist_n": 7813,
+  "nodelete": -0.006,
+  "delete": 0.199
+ },
+ "p+3": {
+  "hist_n": 9525,
+  "nodelete": 0.01,
+  "delete": 0.24
+ }
+}

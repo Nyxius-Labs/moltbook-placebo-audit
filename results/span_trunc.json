@@ -1,0 +1,48 @@
+{
+ "n_early": 8819,
+ "n_common": 784,
+ "by_horizon": {
+  "6": {
+   "n_qualify": 784,
+   "irr_qualify": 0.08545918367346939,
+   "irr_common": 0.08545918367346939,
+   "median_cov_common": 0.48729351551586997
+  },
+  "12": {
+   "n_qualify": 1262,
+   "irr_qualify": 0.30665610142630745,
+   "irr_common": 0.1747448979591837,
+   "median_cov_common": 0.6151988468672049
+  },
+  "24": {
+   "n_qualify": 1855,
+   "irr_qualify": 0.5428571428571428,
+   "irr_common": 0.41709183673469385,
+   "median_cov_common": 0.9042166950969115
+  },
+  "48": {
+   "n_qualify": 2365,
+   "irr_qualify": 0.6448202959830867,
+   "irr_common": 0.5459183673469388,
+   "median_cov_common": 1.087159454681339
+  },
+  "96": {
+   "n_qualify": 2703,
+   "irr_qualify": 0.6818349981502034,
+   "irr_common": 0.6096938775510204,
+   "median_cov_common": 1.2051232604240316
+  },
+  "168": {
+   "n_qualify": 2891,
+   "irr_qualify": 0.6973365617433414,
+   "irr_common": 0.6352040816326531,
+   "median_cov_common": 1.2836907859137758
+  },
+  "None": {
+   "n_qualify": 2969,
+   "irr_qualify": 0.7187605254294375,
+   "irr_common": 0.6517857142857143,
+   "median_cov_common": 1.3451041728692112
+  }
+ }
+}
